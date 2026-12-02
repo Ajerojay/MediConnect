@@ -1,6 +1,6 @@
 import { config } from "dotenv";
 import { execFileSync } from "node:child_process";
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { root, startLocalMysql } from "./local-mysql.mjs";
 config({ path: `${root}/.env`, quiet: true });
@@ -39,13 +39,15 @@ try {
       encoding: "utf8",
     },
   );
+  const schemaDirectory = join(root, "database");
+  mkdirSync(schemaDirectory, { recursive: true });
   writeFileSync(
-    `${root}/docs/database.sql`,
+    join(schemaDirectory, "schema.sql"),
     `CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4;\nUSE \`${database}\`;\n\n` +
       sql,
   );
   console.log(
-    "Exported database structure to docs/database.sql (no account data or password hashes).",
+    "Exported database structure to database/schema.sql (no account data or password hashes).",
   );
 } finally {
   if (managed) managed.kill();

@@ -107,4 +107,4 @@ The doctor/start-time index supports availability queries. Active booking interv
 
 ## Implementation References
 
-`backend/src/database/entities.ts`, `docs/database.sql`, and the resource services.
+`backend/src/database/entities.ts`, `../database/schema.sql`, and the resource services.

@@ -56,10 +56,23 @@ Run `npm run setup:testing` once while internet is available to install an isola
 - `npm run check`: TypeScript and formatting checks.
 - `npm run build`: compile NestJS and build the portal.
 - `npm run start`: run the compiled application.
-- `npm run db:export`: export database structure to `docs/database.sql`.
+- `npm run db:export`: export database structure to `database/schema.sql`.
 - `npm run format`: format source files.
 
 The setup command is an explicit development schema-initialization operation; API startup never auto-synchronizes the database. Review schema changes and use a controlled database migration process for deployed environments.
+
+## Project folders
+
+| Folder                                    | Contents                                                                    |
+| ----------------------------------------- | --------------------------------------------------------------------------- |
+| `backend/src/`                            | NestJS API, including TypeORM entities and database setup code              |
+| `database/`                               | MySQL schema export for submission                                          |
+| `docs/`                                   | Architecture, data dictionary, ERD, API reference and project documentation |
+| `postman/`                                | Postman collection for API testing                                          |
+| `app/`, `actions/`, `components/`, `lib/` | Next.js web portal                                                          |
+| `scripts/`                                | Local setup, startup, export and testing commands                           |
+
+The SQL export contains table definitions, indexes and relationships. Use `npm run setup` to initialize the database and create the configured demo accounts.
 
 ## Documentation
 
@@ -68,6 +81,6 @@ The setup command is an explicit development schema-initialization operation; AP
 - [API testing](docs/API-TESTING.md)
 - [Database design](docs/DATABASE.md)
 - [Final project documentation](docs/Final-Project-Documentation.pdf)
-- [SQL schema export](docs/database.sql)
+- [SQL schema export](database/schema.sql)
 
 The project implements a backend prototype for academic evaluation. It does not include billing, admissions, laboratory processing or production healthcare compliance. The video recording and presentation remain separate submission deliverables.
